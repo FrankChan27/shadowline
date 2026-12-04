@@ -1,0 +1,123 @@
+{
+  "client_id": "shadowline",
+  "extra_data": {
+    "model_id": "wan22-ti2v-5b",
+    "note": "ComfyUI API prompt. 节点名对齐 2026-12 常见 Wan 模板；若本机 Comfy 改过类名，用模板节点替换同名 class_type。"
+  },
+  "prompt": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "wan2.2_ti2v_5B_fp16.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "type": "wan"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "wan2.2_vae.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "电影感，35mm 颗粒，自然光，浅景深，同一角色外观，无字幕无水印。角色定版只参考这一句：主角外观锁定：夜里机箱的冷光里，少年把废土短片的第一镜拍完，镜头从显卡。场景定版只参考这一句：场景布局锁定：夜里机箱的冷光里，少年把废土短片的第一镜拍完，镜头从显卡。道具保持：同一块打开侧盖的笔记本显卡。单一连续镜头。缓慢推进的大全景，先交代空间再落到主体。动作依据：夜里机箱的冷光里，少年把废土短片的第一镜拍完，镜头从显卡风扇慢慢抬到他的眼睛。。无字幕，无水印，无分格。",
+        "clip": [
+          "2",
+          0
+        ]
+      }
+    },
+    "5": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "字幕，水印，文字，分格，拼贴，多余肢体，变形，低清晰度，画面撕裂",
+        "clip": [
+          "2",
+          0
+        ]
+      }
+    },
+    "6": {
+      "class_type": "Wan22ImageToVideoLatent",
+      "inputs": {
+        "width": 832,
+        "height": 480,
+        "length": 49,
+        "batch_size": 1,
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "7": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": 396982163,
+        "steps": 20,
+        "cfg": 5,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1,
+        "model": [
+          "1",
+          0
+        ],
+        "positive": [
+          "4",
+          0
+        ],
+        "negative": [
+          "5",
+          0
+        ],
+        "latent_image": [
+          "6",
+          0
+        ]
+      }
+    },
+    "8": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "7",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "9": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "8",
+          0
+        ],
+        "fps": 24
+      }
+    },
+    "10": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "9",
+          0
+        ],
+        "filename_prefix": "shot_01",
+        "codec": "h264"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+[project]
+name = "shadowline"
+version = "0.1.0"
+description = "Local AI video framework for a 12GB RTX 5070 Ti laptop"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+shadowline = "shadowline.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["shadowline*"]

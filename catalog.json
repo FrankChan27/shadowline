@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "sample_brief": "夜里机箱的冷光里，少年把废土短片的第一镜拍完，镜头从显卡风扇慢慢抬到他的眼睛。",
+  "short_brief": "雨夜追人",
+  "style_lock": "电影感，35mm 颗粒，自然光，浅景深，同一角色外观，无字幕无水印",
+  "negative": "字幕，水印，文字，分格，拼贴，多余肢体，变形，低清晰度，画面撕裂",
+  "shot_counts": { "short_below": 24, "short": 6, "long": 9 },
+  "short_beats": ["establishing", "enter", "insert", "track", "low", "hold"],
+  "modifiers": [
+    { "key": "水墨", "line": "水墨晕染，留白，纸本纹理" },
+    { "key": "动漫", "line": "动画电影质感，干净线稿" },
+    { "key": "赛博", "line": "湿润霓虹，夜景高对比，地面有反射" },
+    { "key": "写实", "line": "实拍质感，自然肤色" }
+  ],
+  "props": [
+    { "key": "显卡", "line": "同一块打开侧盖的笔记本显卡" },
+    { "key": "雨", "line": "窗外同一场雨" },
+    { "key": "刀", "line": "同一把刀" },
+    { "key": "风扇", "line": "同一只还在转的显卡风扇" }
+  ],
+  "beats": [
+    { "id": "establishing", "title": "远景建立", "camera": "缓慢推进的大全景，先交代空间再落到主体" },
+    { "id": "enter", "title": "人物入画", "camera": "中景，人物从画左进入并停在三分线上" },
+    { "id": "insert", "title": "细节特写", "camera": "特写关键物件，焦点从前景滑到主体" },
+    { "id": "track", "title": "跟随", "camera": "侧面跟拍，镜头与人物同速，背景有视差" },
+    { "id": "react", "title": "反应", "camera": "近景，视线看向画外，表情只变化一次" },
+    { "id": "low", "title": "仰角", "camera": "低机位仰拍，主体占画面上半" },
+    { "id": "ots", "title": "过肩", "camera": "过肩镜头，前景肩虚、对侧清楚" },
+    { "id": "empty", "title": "空镜", "camera": "主体离开后的环境空镜，光线不变" },
+    { "id": "hold", "title": "收束", "camera": "固定长镜头，动作做完后停住" }
+  ],
+  "hardware": [
+    {
+      "id": "omen-5070ti-12",
+      "label": "暗影精灵 · RTX 5070 Ti",
+      "form": "laptop",
+      "vram_gb": 12,
+      "headroom_gb": 1.2,
+      "time_factor": 2.1,
+      "cuda_cores": 5888,
+      "bandwidth_gbps": 672,
+      "max_gpu_w": 140,
+      "arch": "Blackwell",
+      "memory": "12GB GDDR7 · 192-bit",
+      "system_ram_gb": 32,
+      "notes": "移动端 5070 Ti 是 12GB，不是桌面卡的 16GB。暗影精灵这一档常见 32GB 内存、显卡功耗大约 140W。能卸载，不能把 15GB 级模型整卡常驻。"
+    },
+    {
+      "id": "desktop-5070ti-16",
+      "label": "桌面 RTX 5070 Ti",
+      "form": "desktop",
+      "vram_gb": 16,
+      "headroom_gb": 0.8,
+      "time_factor": 1,
+      "cuda_cores": 8960,
+      "bandwidth_gbps": 896,
+      "max_gpu_w": 300,
+      "arch": "Blackwell",
+      "memory": "16GB GDDR7 · 256-bit",
+      "system_ram_gb": 32,
+      "notes": "桌面卡才是 16GB。如果你其实是这张卡，平衡档和部分有声模型才放得下。"
+    }
+  ],
+  "models": [
+    {
+      "id": "wan22-ti2v-5b",
+      "name": "Wan 2.2 TI2V-5B",
+      "license": "Apache-2.0",
+      "runnable": true,
+      "loader": "unet",
+      "kind": "文生 / 图生同一套",
+      "why": "12GB 笔记本的默认模型。ComfyUI 原生卸载下，8GB 卡就能试 720p，12GB 跑 480p 试错比较从容。",
+      "download_gb": 17,
+      "weights": {
+        "unet": "wan2.2_ti2v_5B_fp16.safetensors",
+        "clip": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "vae": "wan2.2_vae.safetensors",
+        "clip_type": "wan"
+      },
+      "latent_node": "Wan22ImageToVideoLatent",
+      "variants": [
+        {
+          "id": "480",
+          "width": 832,
+          "height": 480,
+          "fps": 24,
+          "peak_vram_gb": 10.4,
+          "offload_vram_gb": 8.2,
+          "seconds_on_16gb_desktop": 80
+        },
+        {
+          "id": "720",
+          "width": 1280,
+          "height": 704,
+          "fps": 24,
+          "peak_vram_gb": 13.8,
+          "offload_vram_gb": 11.4,
+          "seconds_on_16gb_desktop": 234
+        }
+      ]
+    },
+    {
+      "id": "wan22-a14b-q4",
+      "name": "Wan 2.2 A14B Q4",
+      "license": "Apache-2.0",
+      "runnable": true,
+      "loader": "gguf",
+      "kind": "画质拉伸",
+      "why": "14B 量化后仍贴着 12GB 顶。只建议 480p 单镜，笔记本会热、会慢。",
+      "download_gb": 14,
+      "weights": {
+        "unet": "wan2.2_t2v_14B_Q4_K_M.gguf",
+        "clip": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "vae": "wan_2.1_vae.safetensors",
+        "clip_type": "wan"
+      },
+      "latent_node": "EmptyHunyuanLatentVideo",
+      "variants": [
+        {
+          "id": "480",
+          "width": 832,
+          "height": 480,
+          "fps": 24,
+          "peak_vram_gb": 15.2,
+          "offload_vram_gb": 11.7,
+          "seconds_on_16gb_desktop": 90
+        }
+      ]
+    },
+    {
+      "id": "framepack",
+      "name": "FramePack",
+      "license": "Apache-2.0",
+      "runnable": false,
+      "loader": "unet",
+      "kind": "图生视频备选",
+      "why": "低显存把一张定版图延长。适合首帧已经锁死的镜头，不拿来做九宫格默认。",
+      "download_gb": 8,
+      "weights": { "unet": "", "clip": "", "vae": "", "clip_type": "" },
+      "latent_node": "",
+      "variants": [
+        {
+          "id": "480",
+          "width": 640,
+          "height": 480,
+          "fps": 16,
+          "peak_vram_gb": 9,
+          "offload_vram_gb": 7.5,
+          "seconds_on_16gb_desktop": 40
+        }
+      ]
+    },
+    {
+      "id": "ltx-2.3",
+      "name": "LTX-2.3",
+      "license": "有条件商用",
+      "runnable": false,
+      "loader": "unet",
+      "kind": "有声视频",
+      "why": "公开的 16GB 卡测量里，短片整卡峰值大约 15GB。12GB 笔记本默认别上。",
+      "download_gb": 30,
+      "weights": { "unet": "", "clip": "", "vae": "", "clip_type": "" },
+      "latent_node": "",
+      "variants": [
+        {
+          "id": "480",
+          "width": 768,
+          "height": 512,
+          "fps": 24,
+          "peak_vram_gb": 15.5,
+          "offload_vram_gb": 14.8,
+          "seconds_on_16gb_desktop": 26
+        }
+      ]
+    },
+    {
+      "id": "hunyuan-1.5",
+      "name": "HunyuanVideo 1.5",
+      "license": "有地区限制",
+      "runnable": false,
+      "loader": "unet",
+      "kind": "高完成度",
+      "why": "官方卸载门槛约 14GB。12GB 只能走权重流式，本框架不把它当能跑的档。欧盟、英国、韩国许可还有限制。",
+      "download_gb": 24,
+      "weights": { "unet": "", "clip": "", "vae": "", "clip_type": "" },
+      "latent_node": "",
+      "variants": [
+        {
+          "id": "480",
+          "width": 832,
+          "height": 480,
+          "fps": 24,
+          "peak_vram_gb": 16.8,
+          "offload_vram_gb": 14.5,
+          "seconds_on_16gb_desktop": 273
+        }
+      ]
+    },
+    {
+      "id": "minimax-h3",
+      "name": "MiniMax H3",
+      "license": "有条件商用",
+      "runnable": false,
+      "loader": "unet",
+      "kind": "LibTV 桌面本地模型",
+      "why": "LibTV Desktop 的本地零积分模型要求至少 16GB 独显和 32GB 内存。暗影精灵这张 12GB 的 5070 Ti 不在范围内。",
+      "download_gb": 28,
+      "weights": { "unet": "", "clip": "", "vae": "", "clip_type": "" },
+      "latent_node": "",
+      "variants": [
+        {
+          "id": "480",
+          "width": 832,
+          "height": 480,
+          "fps": 24,
+          "peak_vram_gb": 15.2,
+          "offload_vram_gb": 14.6,
+          "seconds_on_16gb_desktop": 76
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "draft",
+      "label": "试错",
+      "model": "wan22-ti2v-5b",
+      "variant": "480",
+      "seconds": 2,
+      "steps": 20,
+      "cfg": 5,
+      "offload": true,
+      "purpose": "480p 短镜头先锁运动。笔记本不至于一上来就满功耗。"
+    },
+    {
+      "id": "balance",
+      "label": "平衡",
+      "model": "wan22-ti2v-5b",
+      "variant": "720",
+      "seconds": 5,
+      "steps": 24,
+      "cfg": 5,
+      "offload": true,
+      "purpose": "720p 五秒。12GB 上属于贴边，先关掉浏览器和游戏再跑。"
+    },
+    {
+      "id": "stretch",
+      "label": "画质拉伸",
+      "model": "wan22-a14b-q4",
+      "variant": "480",
+      "seconds": 4,
+      "steps": 8,
+      "cfg": 1,
+      "offload": true,
+      "purpose": "14B 量化加卸载，只出 480p。用来对比质感，不拿来批量。"
+    }
+  ]
+}
